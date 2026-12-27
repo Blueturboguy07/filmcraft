@@ -16,7 +16,12 @@ impl FilmcraftApp {
             return;
         }
         let mut items = menus::menu_items(self);
-        if menus::text_field_window(ctx).is_some() {
+        if menus::report_open() {
+            // the page "Report a Bug" covers the app: only the commands of its text (and Quit) are left
+            for it in &mut items {
+                it.enabled = menus::edits_graphic_text(&it.id);
+            }
+        } else if menus::text_field_window(ctx).is_some() {
             for it in items.iter_mut().filter(|it| menus::edits_text(&it.id)) {
                 it.enabled = true;
             }
@@ -38,11 +43,21 @@ impl FilmcraftApp {
 
 impl FilmcraftApp {
     /// Drain native menu/control command ids, preserving the control-only Quit exception.
+    /// While the page "Report a Bug" is open only Quit and the commands of its text pass.
     pub(super) fn logic_command_inbox(&mut self, ctx: &egui::Context) {
+        // The page takes the place of the UI pass that keeps the menu bar up to date.
+        if self.menu_for_report != menus::report_open() {
+            self.menu_for_report = !self.menu_for_report;
+            self.sync_native_menu(ctx);
+        }
         if let Some(rx) = self.command_inbox.take() {
             while let Ok(id) = rx.try_recv() {
                 // control-only mode ignores native menu commands, but Quit stays available (#1943)
                 if self.control_input_only && id != "app.quit" {
+                    continue;
+                }
+                if id != "app.quit" && menus::report_open() {
+                    menus::activate_in_report(ctx, &id);
                     continue;
                 }
                 if let Err(e) = menus::activate_native(self, ctx, &id) {

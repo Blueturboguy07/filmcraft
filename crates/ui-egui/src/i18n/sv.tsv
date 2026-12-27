@@ -273,7 +273,7 @@
 	Render Selection	Rendera markering
 	Replace Fonts in Projects…	Ersätt typsnitt i projekt…
 	Replace With Clip	Ersätt med klipp
-	Report an Issue…	Rapportera ett problem…
+	Report a Bug	Rapportera ett fel
 	Reset All Parameters	Återställ alla parametrar
 	Reset Duration	Återställ längd
 	Reset to Saved Layout	Återställ till sparad layout
@@ -418,7 +418,6 @@
 	Version {version}	Version {version}
 	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	En icke-linjär videoredigerare i ren Rust, utvecklad enligt clean room-metoden. En del av ArtCraft-familjen.
 	Source code on GitHub	Källkod på GitHub
-	Report an issue	Rapportera ett problem
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Typsnitt: Inter, Noto Serif och JetBrains Mono (SIL OFL 1.1).
 	just now	nyss
 	{n} s ago	för {n} s sedan

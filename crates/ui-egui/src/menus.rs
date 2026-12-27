@@ -150,7 +150,7 @@ pub const UI_COMMANDS: &[UiCommand] = &[
     uic!("help.website", "ArtCraft Website", ["Help"], None),
     uic!("help.appPage", "FilmCraft on publikhq.com", ["Help"], None),
     uic!("help.github", "FilmCraft on GitHub", ["Help"], None),
-    uic!("help.reportIssue", "Report an Issue…", ["Help"], None),
+    uic!("help.reportIssue", "Report a Bug", ["Help"], None),
     uic!("help.revealLogFiles", "Reveal Log Files…", ["Help"], None),
     uic!("help.systemCompatibilityReport", "System Compatibility Report…", ["Help"], None),
     uic!("app.checkForUpdates", "Check for Updates…", ["Help"], None),
@@ -511,6 +511,12 @@ pub fn invoke_command(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, mut
             app.dialog = Some(crate::Dialog::About);
             return Ok(Value::Null);
         }
+        // publik's page, drawn over the app. The web build has a link in its place.
+        #[cfg(not(target_arch = "wasm32"))]
+        "help.reportIssue" => {
+            craft_publik::report::open();
+            return Ok(Value::Null);
+        }
         id if crate::links::url_for(id).is_some() => {
             let url = crate::links::url_for(id).unwrap_or_default();
             crate::links::open(app, ctx, url);
@@ -730,6 +736,32 @@ pub fn activate_native(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str) ->
         TextCommand::Events(events) => craft_ui::docking::send_keys(ctx, window, events),
     }
     Ok(Value::Null)
+}
+
+/// Whether the page "Report a Bug" covers the app. The web build has no such page.
+pub(crate) fn report_open() -> bool {
+    #[cfg(not(target_arch = "wasm32"))]
+    let open = craft_publik::report::is_open();
+    #[cfg(target_arch = "wasm32")]
+    let open = false;
+    open
+}
+
+/// The command `id` of the native menu bar while the page "Report a Bug" covers the app: Cut, Copy,
+/// Paste and Select All act on the text of the page, and nothing else runs. The app has no UI pass
+/// then, so the events cannot wait in `synthetic`.
+pub(crate) fn activate_in_report(ctx: &egui::Context, id: &str) {
+    let command = match id {
+        "edit.cut" => egui::ViewportCommand::RequestCut,
+        "edit.copy" => egui::ViewportCommand::RequestCopy,
+        "edit.paste" => egui::ViewportCommand::RequestPaste,
+        "edit.selectAll" => {
+            select_all_in_text_field(ctx);
+            return ctx.request_repaint();
+        }
+        _ => return,
+    };
+    ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, command);
 }
 
 fn select_all_in_text_field(ctx: &egui::Context) -> bool {

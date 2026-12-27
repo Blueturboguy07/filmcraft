@@ -66,6 +66,13 @@ impl FilmcraftApp {
         }
         let status_h = if self.ui.show_status_bar { 20.0 } else { 0.0 };
         let body = egui::Rect::from_min_max(egui::pos2(full.min.x + 1.0, header.max.y + 1.0), egui::pos2(full.max.x - 1.0, full.max.y - status_h - 2.0));
+        // For a bug report too: the page, never the name of a project.
+        #[cfg(not(target_arch = "wasm32"))]
+        craft_publik::report::page(match self.ui.mode {
+            state::Mode::Edit => "Edit",
+            state::Mode::Import => "Import",
+            state::Mode::Export => "Export",
+        });
         match self.ui.mode {
             state::Mode::Edit => self.dock_area(ui, body),
             state::Mode::Import => panels::import_mode::show(self, ui, body),
@@ -85,6 +92,12 @@ impl FilmcraftApp {
         let now = ui.input(|i| i.time);
         if self.ui.status != self.status_seen.0 {
             self.status_seen = (self.ui.status.clone(), now);
+            // For the lines "Also sent" of a bug report: errors only, not what went well. The engine
+            // puts names between backticks; between quotes the report takes them out.
+            #[cfg(not(target_arch = "wasm32"))]
+            if self.session.log.entries.iter().rev().take(5).any(|e| e.level != filmcraft_engine::panels::Level::Info && e.message == self.ui.status) {
+                craft_publik::report::message(&self.ui.status.replace('`', "\""));
+            }
         } else if !self.ui.status.is_empty() {
             if now - self.status_seen.1 > 8.0 {
                 self.ui.status.clear();

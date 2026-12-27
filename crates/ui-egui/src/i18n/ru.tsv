@@ -261,7 +261,7 @@
 	Render Selection	Визуализировать выделение
 	Replace Fonts in Projects…	Заменить шрифты в проектах…
 	Replace With Clip	Заменить клипом
-	Report an Issue…	Сообщить о проблеме…
+	Report a Bug	Сообщить об ошибке
 	Reset All Parameters	Сбросить все параметры
 	Reset Duration	Сбросить длительность
 	Reset to Saved Layout	Сбросить к сохранённому макету
@@ -408,7 +408,6 @@
 	Version {version}	Версия {version}
 	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Нелинейный видеоредактор на чистом Rust, созданный по принципу чистой комнаты. Часть семейства ArtCraft.
 	Source code on GitHub	Исходный код на GitHub
-	Report an issue	Сообщить о проблеме
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Шрифты: Inter, Noto Serif и JetBrains Mono (SIL OFL 1.1).
 	just now	только что
 	{n} s ago	{n} с назад

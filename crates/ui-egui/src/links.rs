@@ -12,15 +12,17 @@ pub const WEBSITE: &str = "https://publikhq.com/adobe";
 pub const APP_PAGE: &str = "https://publikhq.com/filmcraft";
 /// FilmCraft's source repository.
 pub const GITHUB: &str = "https://github.com/Blueturboguy07/filmcraft";
-/// New issue on FilmCraft's repository.
+/// New issue on FilmCraft's repository: Help ▸ Report a Bug of the web build. The desktop app opens
+/// publik's page instead (`menus::invoke`).
 pub const ISSUES: &str = "https://github.com/Blueturboguy07/filmcraft/issues";
 
 /// (command id, label, url) for every link, in menu order.
-pub const ALL: [(&str, &str, &str); 4] = [
+pub const ALL: [(&str, &str, &str); if cfg!(target_arch = "wasm32") { 4 } else { 3 }] = [
     ("help.website", "ArtCraft Website", WEBSITE),
     ("help.appPage", "FilmCraft on publikhq.com", APP_PAGE),
     ("help.github", "FilmCraft on GitHub", GITHUB),
-    ("help.reportIssue", "Report an Issue…", ISSUES),
+    #[cfg(target_arch = "wasm32")]
+    ("help.reportIssue", "Report a Bug", ISSUES),
 ];
 
 /// A link the web browser couldn't open (`ui.failedLink`): the address and the reason.
@@ -49,6 +51,7 @@ pub fn menu_hint(command: &str) -> Option<String> {
     }
     Some(
         match command {
+            "help.reportIssue" => tl!("Opens a page that sends a report to the people who build FilmCraft."),
             "help.revealLogFiles" => tl!("Saves this session's log and shows it in your file manager."),
             "help.systemCompatibilityReport" => tl!("Shows a report on this computer."),
             "app.about" => tl!("Shows the version, community links and credits in a FilmCraft window."),

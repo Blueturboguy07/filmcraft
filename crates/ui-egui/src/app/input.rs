@@ -57,6 +57,8 @@ impl FilmcraftApp {
             Ok(v) => {
                 if let Some(errs) = v["errors"].as_array().filter(|e| !e.is_empty()) {
                     self.ui.status = errs.iter().filter_map(|e| e.as_str()).collect::<Vec<_>>().join("; ");
+                    #[cfg(not(target_arch = "wasm32"))]
+                    craft_publik::report::message(&self.ui.status);
                 } else if let Some(presets) = v["presets"].as_array().filter(|p| !p.is_empty()) {
                     // dropped preset files land in the Presets bin: open it and say how many
                     if !self.ui.expanded_fx.iter().any(|k| k == "Presets") {

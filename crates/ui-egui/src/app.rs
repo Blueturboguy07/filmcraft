@@ -85,6 +85,7 @@ impl FilmcraftApp {
             escape_cancel: false,
             loudness: None,
             status_seen: (String::new(), 0.0),
+            menu_for_report: false,
             shots: capture::Shots::default(),
             capture_geometry: None,
             capture_epoch: 0,
@@ -396,7 +397,10 @@ impl FilmcraftApp {
         // A panic in one panel must not close the app (losing unsaved work) or leave a blank
         // window: catch it, keep the session, and say what happened.
         if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.frame(ui))).is_err() {
-            self.ui_error = Some(crash::take_last().unwrap_or_else(|| "unknown error".into()));
+            let error = crash::take_last().unwrap_or_else(|| "unknown error".into());
+            #[cfg(not(target_arch = "wasm32"))]
+            craft_publik::report::message(&error);
+            self.ui_error = Some(error);
             self.playback.playing = false;
         }
         if !ctx.will_discard() {
