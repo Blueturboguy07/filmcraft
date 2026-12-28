@@ -270,7 +270,7 @@
 	Render Selection	Seçimi İşle
 	Replace Fonts in Projects…	Projelerdeki Yazı Tiplerini Değiştir…
 	Replace With Clip	Kliple Değiştir
-	Report an Issue…	Sorun Bildir…
+	Report a Bug	Hata Bildir
 	Reset All Parameters	Tüm Parametreleri Sıfırla
 	Reset Duration	Süreyi Sıfırla
 	Reset to Saved Layout	Kayıtlı Düzene Sıfırla
@@ -415,7 +415,6 @@
 	Version {version}	Sürüm {version}
 	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Temiz oda prensibiyle geliştirilmiş, saf Rust doğrusal olmayan video düzenleyici. ArtCraft ailesinin bir parçası.
 	Source code on GitHub	GitHub'daki kaynak kodu
-	Report an issue	Sorun bildir
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT VEYA Apache-2.0. Yazı Tipleri: Inter, Noto Serif ve JetBrains Mono (SIL OFL 1.1).
 	just now	az önce
 	{n} s ago	{n} sn önce

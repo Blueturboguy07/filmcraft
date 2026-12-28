@@ -272,7 +272,7 @@
 	Render Selection	Vykreslit výběr
 	Replace Fonts in Projects…	Nahradit písma v projektech…
 	Replace With Clip	Nahradit klipem
-	Report an Issue…	Nahlásit problém…
+	Report a Bug	Nahlásit chybu
 	Reset All Parameters	Obnovit všechny parametry
 	Reset Duration	Obnovit dobu trvání
 	Reset to Saved Layout	Obnovit uložené rozložení
@@ -417,7 +417,6 @@
 	Version {version}	Verze {version}
 	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Nelineární videoeditor napsaný čistě v Rustu, vytvořený nezávislou implementací. Součást rodiny ArtCraft.
 	Source code on GitHub	Zdrojový kód na GitHubu
-	Report an issue	Nahlásit problém
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Písma: Inter, Noto Serif a JetBrains Mono (SIL OFL 1.1).
 	just now	právě teď
 	{n} s ago	před {n} s

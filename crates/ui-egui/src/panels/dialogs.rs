@@ -497,13 +497,17 @@ fn about_tab(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
             fg,
         );
         if resp.clicked() {
-            links::open(app, ui.ctx(), url);
+            if id == "reportIssue" {
+                let _ = crate::menus::invoke(app, ui.ctx(), "help.reportIssue", serde_json::json!({}));
+            } else {
+                links::open(app, ui.ctx(), url);
+            }
         }
     };
     link(ui, "website", Icon::Globe, "publikhq.com/adobe", links::WEBSITE, false);
     link(ui, "appPage", Icon::Globe, tl!("FilmCraft on publikhq.com"), links::APP_PAGE, false);
     link(ui, "github", Icon::Code, tl!("Source code on GitHub"), links::GITHUB, false);
-    link(ui, "reportIssue", Icon::Code, tl!("Report an issue"), links::ISSUES, false);
+    link(ui, "reportIssue", Icon::Code, tl!("Report a Bug"), &links::menu_hint("help.reportIssue").unwrap_or_default(), false);
     ui.add_space(10.0);
     ui.label(egui::RichText::new(tl!("MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).")).small().color(t.text_dim));
 }

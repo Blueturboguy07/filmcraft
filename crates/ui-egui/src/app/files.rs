@@ -30,6 +30,8 @@ impl FilmcraftApp {
                             && !errs.is_empty()
                         {
                             app.ui.status = errs.iter().filter_map(Value::as_str).collect::<Vec<_>>().join("; ");
+                            #[cfg(not(target_arch = "wasm32"))]
+                            craft_publik::report::message(&app.ui.status);
                         } else if let Some(presets) = v.get("presets").and_then(Value::as_array)
                             && !presets.is_empty()
                         {

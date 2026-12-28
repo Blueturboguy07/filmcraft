@@ -298,7 +298,7 @@
 	Render Selection	Auswahl rendern
 	Replace Fonts in Projects…	Schriften in Projekten ersetzen…
 	Replace With Clip	Durch Clip ersetzen
-	Report an Issue…	Problem melden…
+	Report a Bug	Fehler melden
 	Reset All Parameters	Alle Parameter zurücksetzen
 	Reset Duration	Dauer zurücksetzen
 	Reset to Saved Layout	Auf gespeichertes Layout zurücksetzen
@@ -455,7 +455,6 @@
 	Version {version}	Version {version}
 	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Ein nichtlinearer Videoeditor in reinem Rust, im Clean-Room-Verfahren entwickelt. Teil der ArtCraft-Familie.
 	Source code on GitHub	Quellcode auf GitHub
-	Report an issue	Problem melden
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Schriften: Inter, Noto Serif und JetBrains Mono (SIL OFL 1.1).
 	just now	gerade eben
 	{n} s ago	vor {n} s

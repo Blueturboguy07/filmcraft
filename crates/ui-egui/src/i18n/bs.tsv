@@ -263,7 +263,7 @@
 	Render Selection	Iscrtaj odabir
 	Replace Fonts in Projects…	Zamijeni fontove u projektima…
 	Replace With Clip	Zamijeni klipom
-	Report an Issue…	Prijavi problem…
+	Report a Bug	Prijavi grešku
 	Reset All Parameters	Vrati sve parametre na početno
 	Reset Duration	Vrati trajanje na početno
 	Reset to Saved Layout	Vrati na sačuvani raspored
@@ -437,7 +437,6 @@
 	Version {version}	Verzija {version}
 	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Nelinearni video uređivač u čistom Rustu, napisan od nule. Dio porodice ArtCraft.
 	Source code on GitHub	Izvorni kod na GitHubu
-	Report an issue	Prijavi problem
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Fontovi: Inter, Noto Serif i JetBrains Mono (SIL OFL 1.1).
 	just now	upravo sada
 	{n} s ago	prije {n} s

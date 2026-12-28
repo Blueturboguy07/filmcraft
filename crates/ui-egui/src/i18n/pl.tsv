@@ -270,7 +270,7 @@
 	Render Selection	Renderuj zaznaczenie
 	Replace Fonts in Projects…	Zastąp czcionki w projektach…
 	Replace With Clip	Zastąp klipem
-	Report an Issue…	Zgłoś problem…
+	Report a Bug	Zgłoś błąd
 	Reset All Parameters	Resetuj wszystkie parametry
 	Reset Duration	Resetuj czas trwania
 	Reset to Saved Layout	Przywróć zapisany układ
@@ -415,7 +415,6 @@
 	Version {version}	Wersja {version}
 	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Niezależnie stworzony nieliniowy edytor wideo w czystym Ruście. Część rodziny ArtCraft.
 	Source code on GitHub	Kod źródłowy w serwisie GitHub
-	Report an issue	Zgłoś problem
 	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT LUB Apache-2.0. Czcionki: Inter, Noto Serif i JetBrains Mono (SIL OFL 1.1).
 	just now	przed chwilą
 	{n} s ago	{n} s temu

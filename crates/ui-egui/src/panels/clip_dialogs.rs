@@ -172,6 +172,9 @@ pub fn intercept_quit(app: &mut FilmcraftApp) -> bool {
     if app.ui.clip_dialog.as_ref().is_none_or(|d| d.command != "app.quit") {
         app.ui.clip_dialog = Some(ClipDialogDraft { command: "app.quit".into(), params: json!({}), info: asked_over(&app.session), error: String::new() });
     }
+    // Quit while the page "Report a Bug" is open: the question must be seen. The text of the page stays.
+    #[cfg(not(target_arch = "wasm32"))]
+    craft_publik::report::close();
     true
 }
 
